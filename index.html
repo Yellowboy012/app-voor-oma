@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -46,6 +45,26 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .vk .r.feest{color:#9b2c5c}
 .vk .r.doen{color:#3d6b2f}
 
+/* ---------- Today's checklist in the header ---------- */
+.vtd{display:none;margin:14px auto 0;max-width:740px;background:#fff6d6;border:3px solid #e0a800;border-radius:26px;padding:12px 16px 14px;text-align:left;box-shadow:0 5px 0 rgba(224,168,0,.35)}
+.vtd.on{display:block}
+.vtd .kopje{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:22px;font-weight:800;color:#7a4f00;letter-spacing:1.5px}
+.vtd .tel{letter-spacing:0;font-size:21px;font-weight:800;color:#7a4f00;background:#fff;border:2px solid #e0a800;border-radius:20px;padding:2px 14px}
+.vtd.alles{background:#e6f5de;border-color:#5fa24a;box-shadow:0 5px 0 rgba(95,162,74,.35)}
+.vtd.alles .kopje{color:#2f6b22}.vtd.alles .tel{color:#2f6b22;border-color:#5fa24a}
+.vtd .tl{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.tdk{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-width:0;min-height:58px;padding:6px 14px 6px 10px;border-radius:18px;background:#fff;border:3px solid #e0a800;box-shadow:0 3px 0 rgba(224,168,0,.4);font:inherit;font-size:25px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.tdk:active{transform:translateY(2px)}
+.tdk .vakje{flex:none;width:42px;height:42px;border-radius:10px;border:3px solid #c98f00;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;line-height:1}
+.tdk .tx{flex:1;min-width:0;line-height:1.2}
+.tdk small{display:inline;margin-left:10px;font-size:19px;font-weight:700;color:#8a6a2a}
+.tdk .gd{display:none;flex:none;font-size:19px;font-weight:800;color:#fff;background:#4f9a3c;border-radius:14px;padding:3px 10px}
+.tdk.klaar{background:#dff1d6;border-color:#5fa24a;box-shadow:0 3px 0 rgba(95,162,74,.35);color:#3d6b30}
+.tdk.klaar .vakje{background:#4f9a3c;border-color:#4f9a3c;animation:vinkpop .35s ease}
+.tdk.klaar small{display:none}
+.tdk.klaar .gd{display:block}
+@keyframes vinkpop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+
 /* ---------- Knoppen ---------- */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .big{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:184px;border:3px solid var(--d9);box-shadow:0 7px 0 var(--d9);background:var(--b9);border-radius:var(--r);color:var(--ink);text-decoration:none;font:inherit;font-size:32px;font-weight:800;cursor:pointer;text-align:center;padding:16px;width:100%;transition:transform .08s}
@@ -74,7 +93,10 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .big.groot .i{width:128px;height:128px;font-size:74px}
 .big.groot small{font-size:23px}
 .meer{margin-top:30px;padding-top:6px;border-top:3px dashed var(--lijn)}
-.mrij.m4 .big.klein{font-size:23px;padding:12px 2px}
+.mrij.m2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big.klein.breed{flex-direction:row;justify-content:flex-start;gap:20px;min-height:128px;padding:16px 22px;font-size:30px;text-align:left}
+.big.klein.breed .i{width:88px;height:88px;font-size:52px;flex:none}
+.mrij.m3 .big.klein{font-size:26px}
 .mkop{font-size:30px;font-weight:800;color:var(--paars);margin:22px 4px 12px}
 .mrij{display:grid;gap:18px}.mrij.m4{grid-template-columns:repeat(4,minmax(0,1fr))}.mrij.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .big.klein{min-height:176px;font-size:25px;gap:8px;padding:12px 8px;border-radius:24px;box-shadow:0 5px 0 var(--sh,rgba(0,0,0,.15))}
@@ -439,7 +461,7 @@ body.s-zomer .hero .d{color:#8b6420}
 body.s-kerst .slinger{display:block}
 
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mrij{gap:12px}.big.klein{font-size:20px;min-height:128px}.big.klein .i{width:60px;height:60px;font-size:34px}.palet{gap:8px}.tkknop{font-size:15px}.tkknop span{font-size:28px}.platen{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.hoofd{gap:16px}.big.groot{min-height:180px;font-size:28px}.big.groot .i{width:92px;height:92px;font-size:52px}.mrij.m4{grid-template-columns:repeat(2,minmax(0,1fr))}.mkop{font-size:26px}.vk .r .tt{min-width:52px}.mrij.m3 .big.klein{font-size:18px;padding:12px 2px}.wdag .wl{width:96px}.wdag .wl .g{font-size:34px}.wi{font-size:23px}.wdag.vandaag .wi{font-size:26px}.wi .tt{min-width:70px}.nuis b{font-size:30px}.weekkop b{font-size:27px}.palet{grid-template-columns:repeat(5,1fr)}
+@media (max-width:620px){.hoofd{gap:16px}.big.groot{min-height:180px;font-size:28px}.big.groot .i{width:92px;height:92px;font-size:52px}.mkop{font-size:26px}.big.klein.breed{flex-direction:column;justify-content:center;text-align:center;font-size:21px;gap:8px;padding:12px 4px;min-height:140px}.big.klein.breed .i{width:66px;height:66px;font-size:38px}.tdk{font-size:21px;gap:10px}.tdk .vakje{width:36px;height:36px;font-size:26px}.tdk.klaar .gd{display:none}.tdk{font-size:21px;min-height:52px}.tdk .rondje{width:34px;height:34px}.vk .r .tt{min-width:52px}.mrij.m3 .big.klein{font-size:18px;padding:12px 2px}.wdag .wl{width:96px}.wdag .wl .g{font-size:34px}.wi{font-size:23px}.wdag.vandaag .wi{font-size:26px}.wi .tt{min-width:70px}.nuis b{font-size:30px}.weekkop b{font-size:27px}.palet{grid-template-columns:repeat(5,1fr)}
 html,body{font-size:22px}.hero .t{font-size:66px}.hero .dd{font-size:32px}.hero .d{font-size:22px}.big{font-size:25px;min-height:150px}.big .i{width:78px;height:78px;font-size:44px}.cards{gap:10px}.card{font-size:46px}.vak{font-size:56px}.grid,.stack,.duo{gap:18px}h1{font-size:30px;min-height:68px;padding:10px 18px}.back{min-height:68px;font-size:24px;padding:0 18px}.nb .big{font-size:21px}.gwoord span{width:44px;height:60px;font-size:38px}.toets{font-size:26px}.verhaal h3{font-size:32px}.verhaal p{font-size:25px}.vk .r{font-size:24px}.knop{font-size:24px}.jcard{flex-wrap:wrap}}
 </style>
 </head>
@@ -452,6 +474,7 @@ html,body{font-size:22px}.hero .t{font-size:66px}.hero .dd{font-size:32px}.hero 
     <div class="dd" id="dagdeel"></div>
     <div class="drij"><span class="d" id="datum"></span><span class="feestchip" id="feestchip"></span></div>
     <div class="vk" id="vk"></div>
+    <div class="vtd" id="vtd"></div>
     <div class="deco" id="deco" aria-hidden="true"></div>
   </div>
   <div class="hoofd">
@@ -462,11 +485,9 @@ html,body{font-size:22px}.hero .t{font-size:66px}.hero .dd{font-size:32px}.hero 
   </div>
   <div class="meer">
     <div class="mkop">Handig</div>
-    <div class="mrij m4">
-      <button class="big klein c2" data-go="taken"><span class="i">✅</span>Vandaag doen<span class="badge" id="takenbadge" style="display:none"></span></button>
-      <button class="big klein c4" data-go="jarig"><span class="i">🎂</span>Verjaardagen<span class="badge" id="jarigbadge" style="display:none">!</span></button>
-      <button class="big klein c1" data-go="weer"><span class="i">⛅</span>Het weer</button>
-      <button class="big klein c2" data-go="notities"><span class="i">📝</span>Notities</button>
+    <div class="mrij m2">
+      <button class="big klein breed c4" data-go="jarig"><span class="i">🎂</span>Verjaardagen<span class="badge" id="jarigbadge" style="display:none">!</span></button>
+      <button class="big klein breed c1" data-go="weer"><span class="i">⛅</span>Het weer</button>
     </div>
     <div class="mkop">Leuk om te doen</div>
     <div class="mrij m3">
@@ -729,7 +750,7 @@ html,body{font-size:22px}.hero .t{font-size:66px}.hero .dd{font-size:32px}.hero 
    INSTELLINGEN (voor familie)
    =================================================================== */
 var AGENDA_LINK = 'https://docs.google.com/spreadsheets/d/1F4f8tJwu5G-wKcJUhh0u-OezPgDCgUAzLRBJKfe4tvw/edit'; // spreadsheet "Agenda Oma"
-var TAB = {agenda:0, jarig:1001, taken:1002};   // vaste nummers van de tabbladen
+var TAB = {agenda:0, jarig:1001, taken:1002, bel:1003};   // vaste nummers van de tabbladen
 var PLAATS = {naam:'Delft', lat:52.01, lon:4.36};
 var NIEUWS = {nu:'https://www.nu.nl/rss/Algemeen', nos:'https://feeds.nos.nl/nosnieuwsalgemeen', west:'https://www.omroepwest.nl/rss/index.xml'};
 var ZENDERS = [
@@ -737,7 +758,7 @@ var ZENDERS = [
   {n:'NPO Radio 2', o:'Bekende liedjes en nieuws',     u:'https://icecast.omroep.nl/radio2-bb-mp3',  i:'🎵', c:'c1'},
   {n:'Radio West',  o:'Nieuws en muziek uit de regio', u:'https://icecast.stream.bbvms.com/omroepwest_radio_aac', i:'🏡', c:'c5'},
   {n:'100% NL',     o:'Nederlandstalige liedjes',      u:'https://playerservices.streamtheworld.com/api/livestream-redirect/100PNL_MP3_SC.mp3', i:'🇳🇱', c:'c3'},
-  {n:'NPO Klassiek',o:'Klassieke muziek',              u:'https://icecast.omroep.nl/radio4-bb-mp3',  i:'🎻', c:'c4'},
+  {n:'Sky Radio',   o:'Gezellige muziek, de hele dag', u:'https://playerservices.streamtheworld.com/api/livestream-redirect/SKYRADIO.mp3', u2:'https://playerservices.streamtheworld.com/api/livestream-redirect/SKYRADIOAAC.aac', i:'☁️', c:'c4'},
   {n:'NPO Radio 1', o:'Nieuws en sport',               u:'https://icecast.omroep.nl/radio1-bb-mp3',  i:'🗞️', c:'c6'}
 ];
 var STANDAARD_TAKEN = [{t:'Pillen ingenomen',w:'ochtend'},{t:'Planten water gegeven',w:''},{t:'Even naar buiten geweest',w:''}];
@@ -754,7 +775,7 @@ function reeks(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
 function show(id){stopLezen();document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);
  document.body.classList.toggle('home-aan',id==='home');if(id!=='teken'&&typeof tkBewaarNu==='function')tkBewaarNu();
  var acties={agenda:function(){toonAgenda(true)},teken:startTeken,taken:toonTaken,jarig:toonJarig,weer:laadWeer,nieuws:laadNieuws,radio:tekenZenders,weetnog:wnMenu,
-   memory:startMemory,bke:startBke,spreek:nextQ,bel:function(){renderBel(false)},notities:tekenNotities,woord:woordNiveaus,galgje:startGalgje,sudoku:sudokuKeuze};
+   memory:startMemory,bke:startBke,spreek:nextQ,bel:function(){renderBel(false);laadTab(TAB.bel,function(){if($('bel').classList.contains('on'))renderBel(false)})},notities:tekenNotities,woord:woordNiveaus,galgje:startGalgje,sudoku:sudokuKeuze};
  if(acties[id])acties[id]()}
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-go]');if(b){show(b.getAttribute('data-go'));return}
@@ -838,7 +859,7 @@ function tabel(gid){var t=tabData[gid];if(!t)return null;
  return{cols:cols,rows:rows.map(function(r){return r.c||[]})}}
 function kol(cols,re,d){for(var i=0;i<cols.length;i++)if(re.test(cols[i]))return i;return d}
 function tekst(c){return c&&c.v!=null&&c.v!==''?String(c.f!=null?c.f:c.v).trim():''}
-function laadAlles(klaar){var n=3;function een(){if(--n===0){toonKort();if(klaar)klaar()}}laadTab(TAB.agenda,een);laadTab(TAB.jarig,een);laadTab(TAB.taken,een)}
+function laadAlles(klaar){var n=4;function een(){if(--n===0){toonKort();if(klaar)klaar()}}laadTab(TAB.agenda,een);laadTab(TAB.jarig,een);laadTab(TAB.taken,een);laadTab(TAB.bel,een)}
 
 /* ---------- Agenda ---------- */
 function dagNr(s){s=s.replace(/^(elke|iedere)\s+/,'');for(var i=0;i<7;i++)if(s.indexOf(dagen[i])===0)return i;return -1}
@@ -931,7 +952,7 @@ function verjaardagen(){var T=tabel(TAB.jarig);if(!T)return null;
    else{m=/^(\d{1,2})\s+([a-z]+)(?:\s+(\d{4}))?/.exec(s);if(!m)return;for(var k=0;k<12;k++)if(maanden[k].indexOf(m[2].slice(0,3))===0)mnd=k;if(mnd===null)return;dag=+m[1];jaar=m[3]?+m[3]:null}}
   if(mnd<0||mnd>11||!dag)return;
   var nu=vandaagMidden(0),volgende=new Date(nu.getFullYear(),mnd,dag);if(volgende<nu)volgende=new Date(nu.getFullYear()+1,mnd,dag);
-  uit.push({naam:naam,dag:dag,mnd:mnd,over:Math.round((volgende-nu)/86400000),wordt:jaar&&jaar>1900?volgende.getFullYear()-jaar:null,ft:tekst(c[fi])})});
+  uit.push({naam:naam,dag:dag,mnd:mnd,over:Math.round((volgende-nu)/86400000),wordt:jaar&&jaar>1900?volgende.getFullYear()-jaar:null,ft:tekst(c[fi])||ftVoorNaam(naam)})});
  return uit.sort(function(a,b){return a.over-b.over})}
 function ftVoor(p){if(p.ft)return p.ft;var n=p.naam.toLowerCase().split(/[\s(]/)[0];
  for(var i=0;i<contacten.length;i++){var c=contacten[i];if(c.n&&c.t&&n.length>1&&c.n.toLowerCase().indexOf(n)>-1)return c.t}return ''}
@@ -964,6 +985,16 @@ function toonTaken(){var L=takenLijst(),s=takenStaat(),box=$('takenlijst'),klaar
  $('takenbalk').style.width=(L.length?Math.round(klaar/L.length*100):0)+'%';
  $('takenmsg').textContent=!L.length?'':klaar===L.length?'Alles gedaan! Heel goed 🌟':klaar===0?'Tik op iets als het gedaan is':'Nog '+(L.length-klaar)+' te doen'}
 
+/* ---------- Today's checklist in the header (tick off directly) ---------- */
+function toonVandaagDoen(T,s,klaar){var box=$('vtd');
+ if(!T.length){box.classList.remove('on');box.innerHTML='';return}
+ // Order stays fixed on purpose: moving items around after a tap was confusing
+ var alles=klaar===T.length;
+ box.innerHTML='<div class="kopje">'+(alles?'ALLES GEDAAN! 🌟':'VANDAAG NOG DOEN')+'<span class="tel">'+klaar+' van '+T.length+' gedaan</span></div><div class="tl">'+T.map(function(x){var g=!!s.k[x.t];
+  return'<button class="tdk'+(g?' klaar':'')+'" data-taak="'+esc(x.t)+'"><span class="vakje">'+(g?'✓':'')+'</span><span class="tx">'+esc(x.t)+(x.w?'<small>'+esc(hoofd(x.w))+'</small>':'')+'</span><span class="gd">Gedaan</span></button>'}).join('')+'</div>';
+ box.classList.add('on');box.classList.toggle('alles',alles);
+ box.querySelectorAll('[data-taak]').forEach(function(b){b.onclick=function(){var st=takenStaat(),t=b.getAttribute('data-taak');st.k[t]=!st.k[t];bewaar('omaTaken',st);toonKort()}})}
+
 /* ---------- Kort overzicht op het beginscherm ---------- */
 function toonKort(){var vk=$('vk'),h='',L=afspraken(),J=verjaardagen()||[],T=takenLijst(),s=takenStaat();
  var vandaag=opDag(L,vandaagMidden(0));
@@ -972,8 +1003,8 @@ function toonKort(){var vk=$('vk'),h='',L=afspraken(),J=verjaardagen()||[],T=tak
  if(L&&!vandaag.length)h+='<div class="r" data-go="agenda"><span class="tt">📅</span><span>Niets gepland. Een rustige dag ☕</span></div>';
  J.filter(function(p){return p.over<=1}).forEach(function(p){h+='<div class="r feest" data-go="jarig"><span class="tt">🎂</span><span>'+(p.over===0?'Vandaag is '+esc(p.naam)+' jarig!':'Morgen is '+esc(p.naam)+' jarig!')+'</span></div>'});
  var klaar=T.filter(function(x){return s.k[x.t]}).length;
+ toonVandaagDoen(T,s,klaar);
  vk.innerHTML=h?'<div class="kopje">VANDAAG</div>'+h:'';vk.classList.toggle('on',!!h);
- var tb=$('takenbadge');if(T.length&&klaar<T.length){tb.textContent=T.length-klaar;tb.style.display='flex'}else tb.style.display='none';
  $('jarigbadge').style.display=J.some(function(p){return p.over<=1})?'flex':'none'}
 
 /* ===================================================================
@@ -1050,7 +1081,7 @@ function laadWeer(){
 /* ===================================================================
    NIEUWS
    =================================================================== */
-var nieuwsCache={},bron='nu',huidig=null,leesNr=0;
+var nieuwsCache={},bron='nu',nwBericht=null,leesNr=0;
 function schoon(s){var d=document.createElement('div');d.innerHTML=String(s||'');return(d.textContent||'').replace(/\s+/g,' ').trim()}
 function plaatje(h){var m=String(h||'').match(/<img[^>]+src=["']([^"']+)/i);return m?m[1]:''}
 function viaRss2json(url){return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url)).then(function(r){return r.json()}).then(function(j){
@@ -1071,7 +1102,7 @@ var BRONNAAM={nu:'NU.nl',nos:'NOS',west:'Omroep West'};
 function alinea(t){return String(t||'').split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return'<p>'+esc(x.trim())+'</p>'}).join('')}
 function zetTekst(arr){$('nltekst').innerHTML=alinea(arr.join('\n'))}
 function nieuwsLijstWeer(){stopLezen();$('nlezen').style.display='none';$('nlijst').style.display='';document.querySelector('#nieuws .nb').style.display='';window.scrollTo(0,0)}
-function openBericht(x){if(!x)return;huidig=x;var nr=++leesNr;
+function openBericht(x){if(!x)return;nwBericht=x;var nr=++leesNr;
  document.querySelector('#nieuws .nb').style.display='none';$('nlijst').style.display='none';$('nlezen').style.display='block';
  $('nlbron').textContent=(BRONNAAM[bron]||'')+(x.dt&&geleden(x.dt)?' · '+geleden(x.dt):'');$('nlt').textContent=x.t;
  var im=$('nli');if(x.f){im.src=x.f;im.style.display='block';im.onerror=function(){im.style.display='none'}}else im.style.display='none';
@@ -1088,7 +1119,7 @@ function openBericht(x){if(!x)return;huidig=x;var nr=++leesNr;
  }).catch(function(){if(nr!==leesNr)return;$('nlstatus').textContent=kort.length?'Dit is de samenvatting van het bericht.':'Het hele bericht kon nu niet worden opgehaald.'})}
 $('nleesterug').onclick=nieuwsLijstWeer;$('nleesterug2').onclick=nieuwsLijstWeer;
 $('nterug').addEventListener('click',function(e){if($('nlezen').style.display!=='none'){e.stopImmediatePropagation();e.preventDefault();nieuwsLijstWeer()}},true);
-$('nlevoor').onclick=function(){if(leest){stopLezen();return}if(huidig)voorlees(huidig.t+'. '+($('nltekst').textContent||''),'nlevoor')};
+$('nlevoor').onclick=function(){if(leest){stopLezen();return}if(nwBericht)voorlees(nwBericht.t+'. '+($('nltekst').textContent||''),'nlevoor')};
 document.querySelectorAll('[data-bron]').forEach(function(k){k.onclick=function(){nieuwsLijstWeer();bron=k.getAttribute('data-bron');document.querySelectorAll('[data-bron]').forEach(function(x){x.classList.toggle('kies',x===k)});laadNieuws()}});
 
 /* ===================================================================
@@ -1102,7 +1133,7 @@ function speel(i){stopLezen();huidig=i;speler.src=ZENDERS[i].u;var p=speler.play
  $('rnaam').textContent=ZENDERS[i].n+' staat aan';$('radiobalk').classList.add('on');document.body.classList.add('radio-aan');$('rmsg').textContent='Even geduld, de radio start…';tekenZenders()}
 function stopRadio(){huidig=-1;speler.pause();speler.removeAttribute('src');speler.load();$('radiobalk').classList.remove('on');document.body.classList.remove('radio-aan');$('rmsg').textContent='Tik op een zender om te luisteren';tekenZenders()}
 speler.addEventListener('playing',function(){if(huidig>-1)$('rmsg').textContent='🎵 U luistert naar '+ZENDERS[huidig].n});
-speler.addEventListener('error',function(){if(huidig>-1&&speler.getAttribute('src')){var n=ZENDERS[huidig].n;stopRadio();$('rmsg').textContent=n+' doet het nu even niet. Probeer een andere zender.'}});
+speler.addEventListener('error',function(){if(huidig>-1&&speler.getAttribute('src')){var z=ZENDERS[huidig];if(z.u2&&speler.getAttribute('src')!==z.u2){speler.src=z.u2;var p=speler.play();if(p&&p.catch)p.catch(function(){});return}var n=ZENDERS[huidig].n;stopRadio();$('rmsg').textContent=n+' doet het nu even niet. Probeer een andere zender.'}});
 $('rstop').onclick=stopRadio;
 
 /* ===================================================================
@@ -1352,10 +1383,23 @@ var contacten=lees('omaContacten',[]);while(contacten.length<4)contacten.push({n
 var KLEUREN=['c2','c3','c4','c1'];
 function ftAdres(t){t=(t||'').trim();if(t.indexOf('@')>-1)return t.replace(/\s/g,'');return t.replace(/[^+0-9]/g,'').replace(/^00/,'+').replace(/^0(?=[1-9])/,'+31')}
 function ftLink(t){return'facetime://'+encodeURIComponent(ftAdres(t)).replace('%2B','+').replace('%40','@')}
+/* --- Contacts from the "FaceTime" sheet tab ---
+   Family fills in name / FaceTime address / photo link in the spreadsheet.
+   Falls back to contacts stored locally on the iPad (older setup) when the tab is empty. */
+function fotoUrl(link){link=(link||'').trim();if(!link)return'';
+ // Google Drive share links aren't direct images; the thumbnail endpoint is (file must be shared "anyone with the link")
+ var m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/.exec(link)||/[?&]id=([\w-]{20,})/.exec(link);
+ if(m)return'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w400';
+ return/^https?:\/\//.test(link)?link:''}
+function sheetContacten(){var T=tabel(TAB.bel);if(!T)return[];
+ var ni=kol(T.cols,/naam|wie/,0),ti=kol(T.cols,/facetime|nummer|telefoon|mail/,1),fi=kol(T.cols,/foto|plaatje|afbeelding/,2);
+ return T.rows.map(function(r){return{n:tekst(r[ni]),t:tekst(r[ti]),f:fotoUrl(tekst(r[fi]))}}).filter(function(c){return c.n&&c.t})}
+function ftVoorNaam(n){n=(n||'').toLowerCase();var h=sheetContacten().filter(function(c){return c.n.toLowerCase()===n})[0];return h?h.t:''}
+function belLijst(){var S=sheetContacten();return S.length?S:contacten.filter(function(c){return c.n&&c.t})}
 function renderBel(edit){var l=$('bellijst'),f=$('belform');l.innerHTML='';f.innerHTML='';var any=false;
- contacten.forEach(function(c,i){if(c.n&&c.t){any=true;var a=document.createElement('a');a.className='big '+KLEUREN[i%4];a.href=ftLink(c.t);
-  a.innerHTML='<span class="i">'+(c.f?'<img alt="" src="'+c.f+'">':'📹')+'</span><span>'+esc(c.n)+'<small>Tik om te bellen</small></span>';l.appendChild(a)}});
- if(!any&&!edit){var p=document.createElement('div');p.className='hint';p.textContent='Hier komen de namen en foto’s van familie te staan. Met één tik belt oma ze via FaceTime.';l.appendChild(p)}
+ belLijst().forEach(function(c,i){any=true;var a=document.createElement('a');a.className='big '+KLEUREN[i%4];a.href=ftLink(c.t);
+  a.innerHTML='<span class="i">'+(c.f?'<img alt="" src="'+esc(c.f)+'" onerror="this.parentNode.textContent=\'📹\'">':'📹')+'</span><span>'+esc(c.n)+'<small>Tik om te bellen</small></span>';l.appendChild(a)});
+ if(!any&&!edit){var p=document.createElement('div');p.className='hint';p.textContent='Hier komen de namen en foto’s van de familie te staan. Met één tik belt u ze via FaceTime.';l.appendChild(p)}
  f.style.display=edit?'block':'none';if($('beledit'))$('beledit').style.display=edit?'none':'inline-block';if(!edit)return;
  contacten.forEach(function(c,i){var d=document.createElement('div');d.className='persoon';
   d.innerHTML='<label>Persoon '+(i+1)+'</label><input data-n="'+i+'" placeholder="Naam (bijv. Dochter Anna)" value="'+esc(c.n)+'">'+
@@ -1563,5 +1607,3 @@ setInterval(function(){laadAlles(function(){if($('agenda').classList.contains('o
 </script>
 </body>
 </html>
-
-</body></html>
